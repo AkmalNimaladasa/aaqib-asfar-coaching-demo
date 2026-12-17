@@ -199,3 +199,62 @@
 @media(min-width:651px){
  .private .hero-brief h1{font-size:clamp(59px,9.1vw,138px);white-space:nowrap}
 }
+
+/* Gallery edition: limestone, drawn brass rules and images set as portfolio plates. */
+.private{--limestone:#f3efe5;--inkwash:#261f18;--aged-brass:#78582c;--hairline:#bdae93}
+.private .mast{background:var(--limestone);border-bottom-color:#d0c4ac}
+.private .mast .mark>span,.private .mast nav a{color:#33291f}
+.private .mast .mark small{color:#5f5039}
+.private .mast-monogram{color:#694f2e;border-color:#a38861}
+.private .mast nav a:is(:hover,[aria-current]){color:#21190f}
+.private .mast nav a[aria-current]:not(:last-child)::after{background:#76562b}
+.private .mast nav .nav-enquire{background:#725329;color:#fff8e9;border-color:#725329}
+.private .mast nav .nav-enquire:is(:hover,:focus-visible){background:#4f3619;color:#fff8e9;border-color:#4f3619}
+.private .hero-proof{background:var(--limestone);color:var(--inkwash);border-bottom:1px solid #d0c4ac}
+.private .hero-proof::before{display:none}
+.private .hero-brief h1{color:#2c251e}
+.private .hero-brief h1 em{color:#74532d}
+.private .hero-brief .eyebrow{color:#684a28}
+.private .hero-brief .eyebrow::before{background:#90703f}
+.private .hero-brief .hero-deck{color:#524639}
+.private .hero-brief .hero-text-link{color:#503a21}
+.private .hero-brief .hero-text-link:is(:hover,:focus-visible){color:#28170a}
+.private .hero-brief .button.solid{background:#725329;color:#fff7e8;border-color:#725329}
+.private .hero-brief .button.solid:is(:hover,:focus-visible){background:#51371b;border-color:#51371b}
+.private .hero-portrait{border-color:#aa9574;box-shadow:none}
+.private .hero-proof :focus-visible{outline-color:#725329}
+.private .outcomes{background:#eee7d9}
+.private .outcomes .proof-heading>div::after,.private .title-split h1::after{
+ content:"";display:block;width:clamp(36px,6vw,86px);height:1px;background:#927243;margin-top:clamp(14px,2.25vw,26px)
+}
+.private .title-split h1::after{background:#bb9c6a}
+.private .case-feature-grid{gap:clamp(20px,4vw,53px)}
+.private .case-feature{display:flex;flex-direction:column;background:transparent;border:0;border-bottom:1px solid #bdae93;padding-bottom:clamp(16px,3vw,33px)}
+.private .case-feature .story-photo img{width:100%;height:auto;aspect-ratio:1.14;object-fit:contain;background:#221c15}
+.private .case-context{position:relative;align-self:stretch;padding:clamp(16px,2vw,29px) 0 0 clamp(32px,4vw,52px);max-width:45ch}
+.private .case-context .case-number{position:absolute;top:clamp(11px,1.6vw,22px);left:0;font:500 clamp(24px,3vw,36px)/1.08 var(--d);color:#725329}
+.private .case-context h3{font-size:clamp(25px,3.4vw,46px)}
+.private .case-context p:not(.eyebrow){max-width:44ch;font-size:clamp(.84rem,1.12vw,.97rem)}
+.private .case-context .eyebrow{margin-bottom:9px}
+.portfolio-index{border-top:1px solid #bdae93;margin-top:clamp(34px,6vw,80px);display:flex;justify-content:space-between;gap:8px;padding-top:12px;color:#665037;font-size:.64rem;font-weight:800;letter-spacing:.13em}
+.private .outcome-subhead{margin-top:15px}
+.private .outcome-grid{column-gap:clamp(10px,2vw,25px);row-gap:clamp(17px,3vw,36px)}
+.private .outcome-grid .case-tile img{background:#272019}
+.private .outcome-grid .case-tile figcaption{border-color:#beae90}
+.private .form .form-kicker{color:#dbc194;margin:0 0 18px;padding-bottom:15px;border-bottom:1px solid #6f5a44;letter-spacing:.17em;font-size:.64rem;font-weight:800}
+.private .apply-copy h1::after{content:"";display:block;background:#bb9c6a;width:clamp(38px,6vw,86px);height:1px;margin-top:clamp(20px,3vw,32px)}
+.private .apply-copy .application-aside{line-height:1.7}
+@media(max-width:730px){
+ .private .mast .menu{background:var(--limestone);color:#392b20;border-color:#8c7050}
+ .private .mast .menu[aria-expanded=true]{background:#725329;color:#fff8e9;border-color:#725329}
+ .private .mast #site-nav{background:var(--limestone);color:#392b20;border-color:#b29e80;box-shadow:0 13px 23px #21160e38}
+ .private .mast #site-nav a{color:#443629;border-bottom-color:#cec1ad}
+ .private .mast #site-nav a:is(:hover,:focus-visible,[aria-current=page]){color:#26180d}
+ .private .mast #site-nav a.nav-enquire{color:#fff8e9;border-color:#725329}
+ .private .mast #site-nav a.nav-enquire:is(:hover,:focus-visible,[aria-current=page]){color:#fff8e9}
+}
+@media(max-width:650px){
+ .private .case-feature-grid{grid-template-columns:1fr;gap:25px}
+ .private .case-feature .story-photo img{aspect-ratio:1.22}
+ .private .hero-portrait{margin-block:0 25px}
+}
