@@ -6,7 +6,12 @@ if (menu && nav) {
     nav.classList.toggle('is-open', open);
     menu.textContent=open?'Close':'Menu';
   };
-  menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+  const isMenuOpen=()=>menu.getAttribute('aria-expanded')==='true';
+  menu.addEventListener('click',()=>setMenu(!isMenuOpen()));
+  const mobile=window.matchMedia('(max-width:730px)');
+  mobile.addEventListener('change',()=>{if(!mobile.matches)setMenu(false);});
+  document.addEventListener('click',e=>{if(isMenuOpen()&&!e.target.closest('.mast'))setMenu(false);});
+  nav.addEventListener('click',e=>{if(e.target.closest('a')&&isMenuOpen())setMenu(false);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus();}});
 }
 document.querySelectorAll('[data-edition]').forEach(edition=>{
