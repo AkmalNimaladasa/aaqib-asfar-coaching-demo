@@ -54,3 +54,21 @@ if(clips.length){
   }),{threshold:0.55});
   clips.forEach(v=>{v.muted=true;watcher.observe(v);});
 }
+document.querySelectorAll('[data-chapter]').forEach(section=>{
+ const frames=[...section.querySelectorAll('[data-frame]')], jumps=[...section.querySelectorAll('[data-jump]')];
+ const prev=section.querySelector('[data-prev]'),next=section.querySelector('[data-next]'),output=section.querySelector('output'),rail=section.querySelector('.chapter-view');
+ let at=0,start=0;
+ function select(i){
+   if(!Number.isInteger(i)||i<0||i>=frames.length)return;
+   frames.forEach((f,n)=>{f.hidden=n!==i;f.classList.toggle('shown',n===i);});
+   jumps.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+   at=i;prev.disabled=!i;next.disabled=i===frames.length-1;
+   output.value=String(i+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
+ }
+ jumps.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ prev.addEventListener('click',()=>select(at-1));next.addEventListener('click',()=>select(at+1));
+ rail.addEventListener('keydown',e=>{if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.closest('.chapter-controls,.chapter-index')){e.preventDefault();select(at+(e.key==='ArrowLeft'?-1:1));jumps[at].focus();}});
+ const strip=section.querySelector('.chapter-frames');
+ strip.addEventListener('touchstart',e=>{start=e.changedTouches[0].clientX;},{passive:true});
+ strip.addEventListener('touchend',e=>{const distance=e.changedTouches[0].clientX-start;if(Math.abs(distance)>55)select(at+(distance<0?1:-1));},{passive:true});
+});
