@@ -63,7 +63,7 @@ document.querySelectorAll('[data-chapter]').forEach(section=>{
    frames.forEach((f,n)=>{f.hidden=n!==i;f.classList.toggle('shown',n===i);});
    jumps.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
    at=i;prev.disabled=!i;next.disabled=i===frames.length-1;
-   output.value=String(i+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
+   output.value=section.dataset.chapter==='dec' ? 'Image '+(i+1)+' of '+frames.length : String(i+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
  }
  jumps.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
  prev.addEventListener('click',()=>select(at-1));next.addEventListener('click',()=>select(at+1));
