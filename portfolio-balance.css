@@ -1,0 +1,50 @@
+/* Match every baseline without cropping the original before-and-after boards. */
+.private.studio .progress-folio{padding-top:clamp(49px,7.5vw,108px);border-top:1px solid #605144}
+.private.studio .progress-folio h2{max-width:16ch}
+.private.studio .progress-folio .gallery-note{color:#e0d1bd;max-width:45ch}
+.private.studio.page-results .archive-photos>.results-four{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(12px,2.35vw,38px);align-items:stretch
+}
+.private.studio .results-four>.story-photo figure{min-width:0}
+.private.studio .results-four>.story-photo img{
+ aspect-ratio:1;object-fit:contain;object-position:center top;background:#211b16;filter:none
+}
+.private.studio .results-four>.story-photo figcaption{
+ flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;
+ gap:7px 8px;min-height:86px;margin-top:9px;padding:11px 0 14px;border-block:1px solid #55493b
+}
+.private.studio .results-four .case-label{grid-column:1/-1;color:#c9a977;font-size:.59rem;font-weight:800;letter-spacing:.17em}
+.private.studio .results-four figcaption strong{font:500 clamp(17px,1.8vw,25px)/1.16 var(--d);letter-spacing:-.015em}
+.private.studio .results-four .case-expand{font:700 .9rem/1.2 Manrope,sans-serif;color:#d3b183}
+.private.studio .studio-spread{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4.2vw,63px);align-items:stretch}
+.private.studio .studio-spread .case-feature:nth-child(2){margin-top:0}
+.private.studio .studio-spread .case-feature .story-photo img{aspect-ratio:1.2;object-position:center top}
+.private.studio .studio-spread .case-feature .case-context{flex:1}
+.private.studio .balance-grid{
+ display:grid;grid-template-columns:repeat(12,minmax(0,1fr));
+}
+.private.studio .balance-grid>.story-photo{grid-column:span 3;min-width:0}
+.private.studio .balance-grid>.story-photo[hidden]{display:none!important}
+@media(min-width:851px){
+ .private.studio .balance-grid>.story-photo:nth-child(4n+1 of .story-photo:not([hidden])):nth-last-child(2 of .story-photo:not([hidden])),
+ .private.studio .balance-grid>.story-photo:nth-child(4n+2 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])){grid-column:span 6}
+ .private.studio .balance-grid>.story-photo:nth-child(4n+1 of .story-photo:not([hidden])):nth-last-child(3 of .story-photo:not([hidden])),
+ .private.studio .balance-grid>.story-photo:nth-child(4n+2 of .story-photo:not([hidden])):nth-last-child(2 of .story-photo:not([hidden])),
+ .private.studio .balance-grid>.story-photo:nth-child(4n+3 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])){grid-column:span 4}
+ .private.studio .balance-grid>.story-photo:nth-child(4n+1 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])){grid-column:1/-1;--final-plate:1}
+ .private.studio .balance-grid>.story-photo:nth-child(4n+1 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])) figure{display:grid;grid-template-columns:1fr 3fr;align-items:end;gap:20px}
+ .private.studio .balance-grid>.story-photo:nth-child(4n+1 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])) img{max-height:265px}
+}
+@media(max-width:850px){
+ .private.studio.page-results .archive-photos>.results-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .private.studio .balance-grid>.story-photo{grid-column:span 6}
+ .private.studio .balance-grid>.story-photo:nth-child(2n+1 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])){grid-column:1/-1}
+ .private.studio .balance-grid>.story-photo:nth-child(2n+1 of .story-photo:not([hidden])):nth-last-child(1 of .story-photo:not([hidden])) figure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,18px);align-items:end}
+}
+@media(max-width:650px){
+ .private.studio .studio-spread{grid-template-columns:1fr}
+ .private.studio .studio-spread .case-feature .story-photo img{aspect-ratio:1.25}
+ .private.studio .results-four figcaption strong{font-size:clamp(17px,4.3vw,24px)}
+}
+.private.studio .studio-spread .case-feature:nth-child(2) .story-photo img{aspect-ratio:1.2}
+@media(max-width:650px){.private.studio .studio-spread .case-feature:nth-child(2) .story-photo img{aspect-ratio:1.25}}
