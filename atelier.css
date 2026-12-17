@@ -163,3 +163,39 @@
   .private .proof-heading{row-gap:17px}
 }
 @media(max-width:365px){.private :is(.signature,.on-floor,.invitation,.client-app) h2,.private .outcomes h2{font-size:clamp(38px,12vw,55px)}}
+
+/* Private atelier: quieter palette, stronger hierarchy and a framed original photograph. */
+.private .mast{background:#12110f;border-bottom-color:#3b3228}
+.private .mast .mark small{color:#d2b790}
+.private .mast nav a{letter-spacing:.025em}
+.private .hero-proof{background:#151311}
+.private .hero-proof::before{background:radial-gradient(ellipse at 22% 58%,#2d231c,transparent 68%)}
+.private .hero-grid{align-items:center}
+.private .hero-portrait{border:1px solid #756149;box-shadow:0 14px 42px #08060432;aspect-ratio:1440/1650;width:100%;margin-block:clamp(20px,3vw,48px);align-self:center}
+.private .hero-portrait img{object-position:50% 50%}
+.private .hero-portrait::before{background:linear-gradient(0deg,#15110ad1,transparent 26%)}
+.private .hero-portrait figcaption{bottom:clamp(12px,2vw,27px);right:clamp(14px,2.2vw,29px)}
+.private .hero-portrait figcaption span{max-width:36ch}
+.private .hero-brief{padding-right:clamp(12px,3vw,42px)}
+.private .hero-brief h1{position:relative;margin-right:-.15em;color:#f4eee4}
+.private .hero-brief .eyebrow::before{content:"";display:inline-block;width:27px;height:1px;background:#a78d68;vertical-align:middle;margin-right:11px}
+.private .button.solid{background:#e4cba6;border-color:#e4cba6}
+.private .button.solid:hover,.private .button.solid:focus-visible{background:#f1ddbd;border-color:#f1ddbd}
+.private .endcap .button{background:#221b15;color:#f6e8d4;border-color:#221b15}
+.private .outcomes{background:#ebe4d8}
+.private .case-feature{background:#e6dac7;border-color:#ab987d80}
+.private .outcome-grid .case-tile img{background:#221e19}
+.private .client-app,.private .method,.private .home-proof{border-top-color:#544637}
+.private .form{border-color:#6f5a44}
+.private .invitation{background:#211a14}
+.private .proof-foot{padding-top:10px}
+@media(max-width:650px){
+ .private .hero-brief{padding-right:0}
+ .private .hero-portrait{aspect-ratio:1440/1650;margin:0 0 23px}
+ .private .hero-brief .eyebrow::before{width:17px;margin-right:8px}
+ .private .hero-brief h1{margin-right:0}
+}
+/* Keep the display title’s intended two lines at laptop and tablet widths. */
+@media(min-width:651px){
+ .private .hero-brief h1{font-size:clamp(59px,9.1vw,138px);white-space:nowrap}
+}
