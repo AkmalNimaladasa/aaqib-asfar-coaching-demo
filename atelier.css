@@ -195,3 +195,7 @@
  .private .hero-brief .eyebrow::before{width:17px;margin-right:8px}
  .private .hero-brief h1{margin-right:0}
 }
+/* Keep the display title’s intended two lines at laptop and tablet widths. */
+@media(min-width:651px){
+ .private .hero-brief h1{font-size:clamp(59px,9.1vw,138px);white-space:nowrap}
+}
