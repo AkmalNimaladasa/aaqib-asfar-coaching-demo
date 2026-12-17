@@ -119,3 +119,47 @@
 .private .product-copy h2{margin:12px 0 19px}
 .private .product-copy .product-note{font-size:.84rem;line-height:1.6;max-width:36ch;margin-top:15px}
 @media(max-width:730px){.private .product-stage{grid-template-columns:1fr}.product-art{min-height:0}.product-cover{width:min(100%,225px)}}
+
+/* Reserve / preserve the identity, give the typography room. */
+.private{--section-space:clamp(62px,9vw,144px);--copy-space:clamp(19px,2.3vw,34px)}
+.private .hero-brief .eyebrow{margin:0 0 clamp(19px,2.35vw,37px)}
+.private .hero-brief h1{margin-top:0;margin-bottom:clamp(20px,2.6vw,39px);line-height:.95}
+.private .hero-brief .hero-deck{margin-bottom:clamp(25px,3vw,42px)}
+.private .hero-brief .actions{row-gap:16px}
+.private .hero-portrait img{object-position:center 36%;filter:none}
+.private .hero-portrait::before{background:linear-gradient(90deg,#211711 0%,transparent 18%),linear-gradient(0deg,#110d0bc0,transparent 23%)}
+.private :is(.signature-copy,.on-floor,.invitation,.proof-heading,.product-copy,.client-app,.archive-photos,.editorial-band,.case-copy,.chapter-copy) .eyebrow{margin-top:0;margin-bottom:clamp(14px,1.95vw,27px)}
+.private :is(.signature,.on-floor,.invitation,.client-app) h2,.private .outcomes h2{line-height:1.02}
+.private :is(.title-split,.apply-layout) h1{line-height:.94}
+.private .proof-heading{margin-bottom:clamp(30px,4.6vw,60px)}
+.private .proof-heading p:last-child:not(.eyebrow){margin-bottom:0;max-width:34ch}
+.private .signature{padding-block:var(--section-space)}
+.private .signature .method-lead{margin-top:var(--copy-space);margin-bottom:clamp(23px,3vw,41px);line-height:1.72}
+.private .signature dl{margin:0 0 clamp(23px,3vw,36px)}
+.private .signature dl>div{padding-block:clamp(17px,2.25vw,28px)}
+.private .signature dl dd{margin-top:9px;max-width:53ch}
+.private .outcome-subhead{margin-top:clamp(32px,5vw,64px);margin-bottom:clamp(18px,2.2vw,30px)}
+.private .case-context h3{line-height:1.13}
+.private .case-context p:not(.eyebrow){margin-top:12px}
+.private .on-floor{padding-block:clamp(55px,8.8vw,120px)}
+.private .field-grid{margin-top:clamp(27px,4vw,48px)}
+.private .field-grid h3{line-height:1.12}
+.private .field-grid p{margin-block:12px 17px;line-height:1.6}
+.private .invitation{margin-bottom:var(--section-space)}
+.private .invitation p:not(.eyebrow){margin-block:var(--copy-space)}
+.private .invitation>.invitation-seal{position:relative;display:flex;min-width:0;flex-direction:column;justify-content:center;align-items:center;text-align:center;row-gap:19px;padding:36px 14px;background:radial-gradient(ellipse at 50% 45%,#38291c,#16120e 78%);border-left:1px solid #6a4f35}
+.invitation-seal span{font:500 clamp(82px,12vw,156px)/.89 var(--d);letter-spacing:-.17em;padding-right:.17em;color:#d4b68a}
+.invitation-seal small{color:#d7bd98;font-size:.58rem;letter-spacing:.19em}
+.private .archive-photos .gallery-note{margin-top:var(--copy-space);margin-bottom:clamp(23px,3vw,38px)}
+.private .product-copy .lead{margin:var(--copy-space) 0}
+.private .chapter-copy>p:not(.eyebrow){margin-top:var(--copy-space)}
+@media(max-width:650px){
+  .private{--section-space:clamp(55px,13vw,88px);--copy-space:22px}
+  .private .signature,.private .client-app{row-gap:31px}
+  .private .hero-portrait img{object-position:center 37%}
+  .private .hero-portrait::before{background:linear-gradient(0deg,#110d0bd0,transparent 26%)}
+  .private .invitation>.invitation-seal{border-left:0;border-top:1px solid #6a4f35}
+  .private .case-feature .case-context .eyebrow{margin-bottom:11px}
+  .private .proof-heading{row-gap:17px}
+}
+@media(max-width:365px){.private :is(.signature,.on-floor,.invitation,.client-app) h2,.private .outcomes h2{font-size:clamp(38px,12vw,55px)}}
