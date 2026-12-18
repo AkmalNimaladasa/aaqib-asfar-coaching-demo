@@ -1,10 +1,9 @@
 (() => {
   const figure = document.querySelector('[data-depth]');
   if (!figure || !window.matchMedia) return;
-  const button = figure.querySelector('button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
-  let paused = false, frame = 0, hovering = false;
+  let frame = 0, hovering = false;
   const clamp = (n) => Math.max(-1, Math.min(1, n));
   function place(x, y) {
     const values = {rx: -y*6, ry: x*8, x:x*16, y:y*20, fx:x*5, fy:y*7};
@@ -13,7 +12,7 @@
     }
   }
   function scrollTilt() {
-    if (hovering || paused || reduced.matches || frame) return;
+    if (hovering || reduced.matches || frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
       const r = figure.getBoundingClientRect();
@@ -23,14 +22,12 @@
     });
   }
   function sync() {
-    button.hidden = reduced.matches;
-    button.textContent = paused ? 'Play motion' : 'Pause motion';
-    figure.classList.toggle('is-depth', !paused && !reduced.matches);
-    if (paused || reduced.matches) place(0,0);
+    figure.classList.toggle('is-depth', !reduced.matches);
+    if (reduced.matches) place(0,0);
     else scrollTilt();
   }
   figure.addEventListener('pointermove', (event) => {
-    if (!fine.matches || event.pointerType === 'touch' || paused || reduced.matches) return;
+    if (!fine.matches || event.pointerType === 'touch' || reduced.matches) return;
     hovering = true;
     if (frame) { cancelAnimationFrame(frame); frame = 0; }
     const r = figure.getBoundingClientRect();
@@ -39,7 +36,6 @@
   figure.addEventListener('pointerleave', () => { hovering = false; scrollTilt(); });
   addEventListener('scroll', scrollTilt, {passive:true});
   addEventListener('resize', scrollTilt, {passive:true});
-  button.addEventListener('click', () => { paused = !paused; sync(); });
   if (reduced.addEventListener) reduced.addEventListener('change',sync);
   else if (reduced.addListener) reduced.addListener(sync);
   sync();
