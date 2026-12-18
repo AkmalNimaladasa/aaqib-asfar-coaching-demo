@@ -9,23 +9,17 @@
 .portrait-frame { inset:clamp(13px,3%,27px); border:1px solid #fff0cd27; opacity:0; }
 .portrait-reflection { inset:0; opacity:0; background:linear-gradient(119deg,transparent 22%,#f4c79036 47%,#fff0ca23 50%,transparent 70%); mix-blend-mode:screen; }
 .hero-portrait[data-depth] figcaption { z-index:4; pointer-events:none; }
-.portrait-motion-toggle { position:absolute; right:clamp(17px,3vw,40px); bottom:clamp(17px,2.6vw,36px); z-index:5; min-height:44px; border:1px solid #e8cfaa69; border-radius:0; padding:0 10px; color:#fff0d8; background:#17110eea; font:700 .59rem/1 Manrope,Arial,sans-serif; letter-spacing:.10em; text-transform:uppercase; cursor:pointer; }
-.portrait-motion-toggle:focus-visible { outline:2px solid #fff0d8; outline-offset:3px; }
-.portrait-motion-toggle[hidden] { display:none; }
 .hero-portrait.is-depth .portrait-scene { transform:rotateX(var(--depth-rx,0deg)) rotateY(var(--depth-ry,0deg)) scale(1.10); transition:transform .46s cubic-bezier(.2,.65,.3,1); }
 .hero-portrait.is-depth img { animation:portrait-entry 1.65s cubic-bezier(.19,.75,.2,1) both; }
 .hero-portrait.is-depth .portrait-orbits { opacity:.76; transform:translate3d(var(--depth-x,0px), var(--depth-y,0px),0) scale(1.04); transition:transform .54s ease-out, opacity .5s; }
 .hero-portrait.is-depth .portrait-frame { opacity:1; transform:translate3d(var(--depth-fx,0px),var(--depth-fy,0px),0); transition:transform .72s ease-out; }
 .hero-portrait.is-depth .portrait-reflection { animation:portrait-sweep 2.7s .12s ease-out both; }
-.hero-portrait.is-depth .portrait-orbits .trajectory { animation:portrait-travel 12s linear infinite; }
-.hero-portrait.is-depth .portrait-orbits .trajectory-alt { animation:portrait-travel 16s linear infinite reverse; }
+.hero-portrait.is-depth .portrait-orbits .trajectory { animation:portrait-travel 4.2s ease-out 1 both; }
+.hero-portrait.is-depth .portrait-orbits .trajectory-alt { animation:portrait-travel 4.6s ease-out 1 reverse both; }
 @keyframes portrait-travel { to { stroke-dashoffset:-100; } }
 @keyframes portrait-entry { from { transform:scale(1.075); } to { transform:scale(1); } }
 @keyframes portrait-sweep { 0% { opacity:0; transform:translateX(-80%); } 32% { opacity:.67; } 82%,100% { opacity:0; transform:translateX(80%); } }
-@media (max-width:520px) {
- .portrait-motion-toggle { right:13px; bottom:12px; letter-spacing:.06em; }
-}
 @media (prefers-reduced-motion:reduce) {
  .hero-portrait[data-depth] *, .hero-portrait[data-depth] .portrait-scene { animation:none!important; transition:none!important; transform:none!important; }
- .portrait-fx,.portrait-motion-toggle { display:none!important; }
+ .portrait-fx { display:none!important; }
 }
