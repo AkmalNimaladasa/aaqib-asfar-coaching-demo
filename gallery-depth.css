@@ -1,0 +1,25 @@
+.photo-depth {
+  display:block;
+  min-width:0;
+  position:relative;
+  isolation:isolate;
+  border-radius:inherit;
+}
+.photo-depth > img {display:block;}
+@media (prefers-reduced-motion:no-preference) {
+ .photo-depth.depth-ready {transition:transform .43s cubic-bezier(.21,.62,.38,1),filter .43s ease;}
+ .photo-depth.depth-ready.depth-active {
+   transform:perspective(850px) translateY(var(--photo-rise,0px)) rotateX(var(--photo-rx,0deg)) rotateY(var(--photo-ry,0deg));
+   filter:drop-shadow(0 10px 13px #09060457);
+ }
+ .photo-depth.depth-ready::after {
+   content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+   opacity:0;transition:opacity .43s ease;
+   box-shadow:inset 0 0 0 1px #f7d5a152,inset 0 -1px 0 #0c08076b;
+   background:radial-gradient(ellipse at var(--photo-light-x,50%) var(--photo-light-y,50%),#ffe5b744,transparent 56%);
+ }
+ .photo-depth.depth-active::after {opacity:var(--photo-glint,.34);}
+}
+@media (forced-colors:active) {
+ .photo-depth.depth-ready::after {display:none;}
+}
