@@ -27,3 +27,7 @@
  .film-shot figcaption strong {font-size:23px;}
 }
 @media(prefers-reduced-motion:reduce) {.film-screen {box-shadow:none;}}
+
+/* A single film is a centered feature, not an empty two-card row. */
+.film-grid-1 {grid-template-columns:minmax(0,1fr);max-width:360px;}
+.film-grid-1 .film-shot {width:100%;}
