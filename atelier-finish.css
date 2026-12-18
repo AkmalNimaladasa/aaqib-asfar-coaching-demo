@@ -88,3 +88,33 @@
  .private.studio .hero-brief {padding-block-end:clamp(34px,8vw,54px);}
  .private.studio .hero-brief h1 {font-size:clamp(40px,13vw,86px);font-size:min(84px,16.3cqw);}
 }
+
+/* Keep navigation accessible without covering in-page links. */
+html {scroll-padding-top:104px;}
+.private.studio .mast {
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:0 5px 18px #0b08061f;
+}
+.private.studio .skip {position:fixed;z-index:40;}
+@media (max-width:730px) {
+  html {scroll-padding-top:88px;}
+  .private.studio .mast #site-nav.is-open {
+    max-height:calc(100vh - 76px);
+    max-height:calc(100dvh - 76px);
+    overflow-y:auto;
+    overscroll-behavior-y:contain;
+  }
+}
+
+/* Size lettering to the cover itself, not the viewport. */
+.private.studio .product-cover {container-type:inline-size;min-width:0;}
+.private.studio .product-cover strong {
+  min-width:0;
+  font-size:clamp(30px,3.4vw,49px);
+  font-size:min(57px,19cqw);
+  line-height:.96;
+}
+.private.studio .product-copy {min-width:0;}
+.private.studio .product-copy h2 {overflow-wrap:break-word;}
