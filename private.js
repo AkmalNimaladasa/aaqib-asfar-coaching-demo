@@ -38,16 +38,21 @@ document.querySelectorAll('[data-edition]').forEach(edition=>{
 });
 const form=document.getElementById('coaching-form');
 if(form){
-  const name=document.getElementById('name'), draft=document.getElementById('draft'), target=document.getElementById('send-link');
-  name.addEventListener('input',()=>name.setCustomValidity(''));
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    const values=new FormData(form);
-    if(!name.value.trim()){name.setCustomValidity('Enter your first name.');name.reportValidity();return;}
-    const msg=['Hi Aaqib, I’m '+name.value.trim()+'. I’m interested in your 1:1 online coaching.','Main goal: '+values.get('goal'),'When I’d like to start: '+values.get('start'),values.get('notes').trim()?'A bit about me: '+values.get('notes').trim():'','Could you tell me how your coaching works and what the next step is?'].filter(Boolean).join('\n');
-    draft.value=msg;target.href='https://wa.me/94725901170?text='+encodeURIComponent(msg);
-    document.getElementById('draft-box').hidden=false;draft.focus();
-  });
+  const name=document.getElementById('name'), goal=document.getElementById('goal'), start=document.getElementById('start'), notes=document.getElementById('notes'), draft=document.getElementById('draft'), target=document.getElementById('send-link'), prepare=document.getElementById('prepare-enquiry'), fallback=document.getElementById('enquiry-fallback');
+  if(name && goal && start && notes && draft && target){
+    name.addEventListener('input',()=>name.setCustomValidity(''));
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      if(!name.value.trim()){name.setCustomValidity('Enter your first name.');name.reportValidity();return;}
+      if(!form.reportValidity())return;
+      const msg=['Hi Aaqib, I’m '+name.value.trim()+'. I’m interested in your 1:1 online coaching.','Main goal: '+goal.value,'When I’d like to start: '+start.value,notes.value.trim()?'A bit about me: '+notes.value.trim():'','Could you tell me how your coaching works and what the next step is?'].filter(Boolean).join('\n');
+      draft.value=msg;
+      target.href='https://wa.me/94725901170?text='+encodeURIComponent(msg);
+      document.getElementById('draft-box').hidden=false;draft.focus();
+    });
+    if(prepare)prepare.disabled=false;
+    if(fallback)fallback.hidden=true;
+  }
 }
 // Native clips play only while visible; reduced-motion visitors can start them themselves.
 const clips=[...document.querySelectorAll('video[data-motion]')];
